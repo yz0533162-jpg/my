@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>משחק לבבות</title>
+    <style>
+        /* כאן אנחנו קובעים איך המשחק ייראה */
+        body { 
+            background-color: #0e4d0e; /* ירוק של שולחן קלפים */
+            color: white; 
+            text-align: center; 
+            font-family: Arial, sans-serif;
+        }
+        .table {
+            border: 5px solid #555;
+            width: 600px;
+            height: 400px;
+            margin: 50px auto;
+            border-radius: 50px;
+            position: relative;
+            background-color: #1a631a;
+        }
+        .card {
+            background: white;
+            color: black;
+            width: 60px;
+            height: 90px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px;
+            line-height: 90px; /* מרכז את הטקסט */
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>משחק לבבות - השולחן שלי</h1>
+    
+    <div class="table" id="game-table">
+        </div>
+
+    <div id="player-hand">
+        </div>
+
+    <button onclick="dealCards()">חלק קלפים</button>
+
+    <script>
+        // כאן אנחנו כותבים את ה"מוח" של המשחק
+        function dealCards() {
+            const handDiv = document.getElementById('player-hand');
+            handDiv.innerHTML = ""; // מנקה את היד הקודמת
+            
+            // דוגמה ליצירת קלף אחד
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerText = '2 ♣'; // נתחיל עם ה-2 תלתן המסורתי
+            handDiv.appendChild(card);
+        }
+    </script>
+
+</body>
+</html>
